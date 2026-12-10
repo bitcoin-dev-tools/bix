@@ -44,7 +44,25 @@ The nixpkgs-backed shells provide Bitcoin Core dependencies such as:
 
 ## Usage
 
+### Getting started in a Bitcoin Core checkout
+
+Install [Nix](https://nixos.org/download/) with [flakes enabled](https://wiki.nixos.org/wiki/Flakes)
+and [direnv](https://direnv.net/docs/installation.html), then [hook direnv into your shell](https://direnv.net/docs/hook.html).
+Clone Bitcoin Core and load Bix's default shell directly from GitHub:
+
+```bash
+git clone https://github.com/bitcoin/bitcoin.git
+cd bitcoin
+echo 'use flake github:bitcoin-dev-tools/bix' >> .envrc
+direnv allow
+```
+
+When direnv finishes loading the build tools, continue with [Build Bitcoin Core](#build-bitcoin-core)
+below. On future visits, direnv loads the environment when you enter the checkout and unloads it when you leave.
+
 ### Enter Development Shell
+
+From a checkout of Bix itself, use `nix develop`:
 
 ```bash
 nix develop
