@@ -151,7 +151,8 @@
               buildInputs = buildInputs ++ extraBuildInputs;
               hardeningDisable = lib.optionals isDarwin [ "stackclashprotection" ];
               packages = [
-                pkgs.codespell
+                # Keep codespell's Python interpreter off the shell PATH.
+                (pkgs.linkFarm "codespell-cli" { "bin/codespell" = lib.getExe pkgs.codespell; })
                 pkgs.doxygen
                 pkgs.graphviz
                 pkgs.hexdump
